@@ -17,4 +17,8 @@
     </PackageReference>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
   </ItemGroup>
+   <ItemGroup>
+    <EmbeddedResource Include="Database/schema.sql"
+                      LogicalName="CoachDesk.Database.schema.sql" />
+</ItemGroup>
 </Project>
