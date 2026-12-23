@@ -1,9 +1,249 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="CoachDesk.MainWindow"
-        Title="CoachDesk">
-    Welcome to Avalonia!
+        x:CompileBindings="False"
+        Title="CoachDesk"
+        Width="1050"
+        Height="650"
+        MinWidth="850"
+        MinHeight="550"
+        RequestedThemeVariant="Light"
+        Background="#F3F6F5">
+
+    <Grid>
+
+        <!-- Authentication screen -->
+
+        <Grid x:Name="LoginPanel"
+              ColumnDefinitions="*,*">
+
+            <Border Background="#29333F"
+                    Padding="40">
+
+                <StackPanel VerticalAlignment="Center"
+                            Spacing="18">
+
+                    <TextBlock Text="CoachDesk."
+                               FontSize="38"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+
+                    <TextBlock Text="COACH MANAGEMENT SYSTEM"
+                               Foreground="#A4B8B3"
+                               FontSize="12"/>
+
+                    <TextBlock Text="Better coaching."
+                               FontSize="30"
+                               Foreground="White"
+                               FontWeight="Bold"/>
+
+                    <TextBlock Text="Simplified."
+                               FontSize="30"
+                               Foreground="#A4B8B3"/>
+
+                    <TextBlock Text="Your clients. Your programs. One workspace."
+                               Foreground="White"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="1"
+                        Margin="50"
+                        VerticalAlignment="Center"
+                        Spacing="14">
+
+                <TextBlock x:Name="LoginTitle"
+                           Text="Welcome back."
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#29333F"/>
+
+                <TextBox x:Name="AccountName"
+                         PlaceholderText="Full name"/>
+
+                <TextBox x:Name="LoginEmail"
+                         PlaceholderText="Email address"/>
+
+                <TextBox x:Name="LoginPassword"
+                         PlaceholderText="Password"
+                         PasswordChar="●"/>
+
+                <Button x:Name="AuthButton"
+                        Content="Sign in"
+                        Click="Authenticate"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Background="#29333F"
+                        Foreground="White"
+                        Padding="15"/>
+
+                <TextBlock x:Name="LoginStatus"
+                           Foreground="#A33B3B"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+        </Grid>
+
+        <!-- Coach workspace -->
+
+        <Grid x:Name="WorkspacePanel"
+              IsVisible="False"
+              ColumnDefinitions="220,*">
+
+            <Border Background="#29333F"
+                    Padding="20">
+
+                <DockPanel>
+
+                    <Button DockPanel.Dock="Bottom"
+                            Content="Sign out"
+                            Click="SignOut"
+                            Background="#A4B8B3"
+                            Foreground="#29333F"/>
+
+                    <StackPanel Spacing="20">
+
+                        <TextBlock Text="CoachDesk."
+                                   FontSize="27"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+
+                        <TextBlock Text="COACH WORKSPACE"
+                                   Foreground="#A4B8B3"
+                                   FontSize="11"/>
+
+                        <Border Background="#A4B8B3"
+                                CornerRadius="6"
+                                Padding="12">
+
+                            <TextBlock Text="Clients"
+                                       Foreground="#29333F"
+                                       FontWeight="SemiBold"/>
+
+                        </Border>
+
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Column="1"
+                  Margin="25"
+                  RowDefinitions="Auto,*">
+
+                <StackPanel Spacing="6"
+                            Margin="0,0,0,20">
+
+                    <TextBlock Text="Clients"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               Foreground="#29333F"/>
+
+                    <TextBlock Text="Manage your coaching clients."
+                               Foreground="#71817F"/>
+
+                </StackPanel>
+
+                <Grid Grid.Row="1"
+                      ColumnDefinitions="*,*">
+
+                    <Border Background="White"
+                            CornerRadius="10"
+                            Padding="18"
+                            Margin="0,0,10,0">
+
+                        <Grid RowDefinitions="Auto,*">
+
+                            <TextBlock Text="Client directory"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,15"/>
+
+                            <ListBox x:Name="ClientList"
+                                     Grid.Row="1"
+                                     SelectionChanged="SelectClient">
+
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="5"
+                                                    Spacing="4">
+
+                                            <TextBlock Text="{Binding FullName}"
+                                                       FontWeight="SemiBold"/>
+
+                                            <TextBlock Text="{Binding Email}"
+                                                       FontSize="12"
+                                                       Foreground="#71817F"/>
+
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+
+                            </ListBox>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            Background="White"
+                            CornerRadius="10"
+                            Padding="20"
+                            Margin="10,0,0,0">
+
+                        <ScrollViewer>
+                            <StackPanel Spacing="12">
+
+                                <TextBlock Text="Client details"
+                                           FontSize="20"
+                                           FontWeight="Bold"/>
+
+                                <TextBlock Text="Full name"/>
+
+                                <TextBox x:Name="NameInput"
+                                         PlaceholderText="Enter full name"/>
+
+                                <TextBlock Text="Email"/>
+
+                                <TextBox x:Name="EmailInput"
+                                         PlaceholderText="Enter email"/>
+
+                                <TextBlock Text="Phone"/>
+
+                                <TextBox x:Name="PhoneInput"
+                                         PlaceholderText="Enter phone number"/>
+
+                                <Button Content="Save client"
+                                        Click="SaveClient"
+                                        Background="#29333F"
+                                        Foreground="White"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"/>
+
+                                <Button Content="New client"
+                                        Click="NewClient"
+                                        Background="#A4B8B3"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"/>
+
+                                <CheckBox x:Name="ConfirmDelete"
+                                          Content="Confirm deletion"/>
+
+                                <Button Content="Delete selected client"
+                                        Click="DeleteClient"
+                                        Background="#F8E9E9"
+                                        Foreground="#A33B3B"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Center"/>
+
+                                <TextBlock x:Name="ClientStatus"
+                                           TextWrapping="Wrap"
+                                           Foreground="#475762"/>
+
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
 </Window>
