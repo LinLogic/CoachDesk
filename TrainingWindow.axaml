@@ -1,0 +1,283 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CoachDesk.TrainingWindow"
+        x:CompileBindings="False"
+        Title="CoachDesk — Training Management"
+        Width="1050"
+        Height="720"
+        MinWidth="850"
+        MinHeight="550"
+        RequestedThemeVariant="Light"
+        Background="#F3F6F5">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <Border Grid.Row="0"
+                Background="#29333F"
+                Padding="24">
+            <StackPanel Spacing="5">
+                <TextBlock Text="Training management"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+                <TextBlock Text="CoachDesk. | Exercises, programs and assignments"
+                           Foreground="#A4B8B3"/>
+            </StackPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="20">
+
+            <!-- EXERCISE LIBRARY -->
+
+            <TabItem Header="Exercises">
+                <ScrollViewer>
+                    <Grid ColumnDefinitions="*,*" Margin="8">
+
+                        <Border Background="White"
+                                CornerRadius="10"
+                                Padding="20"
+                                Margin="0,0,8,0">
+
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Exercise library"
+                                           FontSize="20"
+                                           FontWeight="Bold"/>
+
+                                <ListBox x:Name="ExerciseList"
+                                         Height="350"
+                                         SelectionChanged="ExerciseSelected"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                Background="White"
+                                CornerRadius="10"
+                                Padding="20"
+                                Margin="8,0,0,0">
+
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Exercise details"
+                                           FontSize="20"
+                                           FontWeight="Bold"/>
+
+                                <TextBox x:Name="ExerciseNameInput"
+                                         PlaceholderText="Exercise name"/>
+
+                                <TextBox x:Name="MuscleInput"
+                                         PlaceholderText="Muscle group"/>
+
+                                <TextBox x:Name="EquipmentInput"
+                                         PlaceholderText="Equipment"/>
+
+                                <TextBox x:Name="ExerciseDescriptionInput"
+                                         PlaceholderText="Description"
+                                         AcceptsReturn="True"
+                                         Height="90"/>
+
+                                <Button Content="Save exercise"
+                                        Background="#29333F"
+                                        Foreground="White"
+                                        HorizontalAlignment="Stretch"
+                                        Click="SaveExercise"/>
+
+                                <Button Content="New exercise"
+                                        Click="NewExercise"/>
+
+                                <Button Content="Delete selected exercise"
+                                        Click="DeleteExercise"/>
+                            </StackPanel>
+                        </Border>
+
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- WORKOUT PROGRAMS -->
+
+            <TabItem Header="Programs">
+                <ScrollViewer>
+                    <Grid ColumnDefinitions="*,*" Margin="8">
+
+                        <StackPanel Spacing="10"
+                                    Margin="0,0,12,0">
+
+                            <TextBlock Text="Workout programs"
+                                       FontSize="20"
+                                       FontWeight="Bold"/>
+
+                            <ListBox x:Name="ProgramList"
+                                     Height="150"
+                                     SelectionChanged="ProgramSelected"/>
+
+                            <TextBox x:Name="ProgramNameInput"
+                                     PlaceholderText="Program name"/>
+
+                            <TextBox x:Name="ProgramDescriptionInput"
+                                     PlaceholderText="Program description"
+                                     AcceptsReturn="True"
+                                     Height="70"/>
+
+                            <Button Content="Save program"
+                                    Background="#29333F"
+                                    Foreground="White"
+                                    Click="SaveProgram"/>
+
+                            <Button Content="New program"
+                                    Click="NewProgram"/>
+
+                            <Button Content="Delete selected program"
+                                    Click="DeleteProgram"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="8"
+                                    Margin="12,0,0,0">
+
+                            <TextBlock Text="Program exercises"
+                                       FontSize="20"
+                                       FontWeight="Bold"/>
+
+                            <ListBox x:Name="ProgramExerciseList"
+                                     Height="150"/>
+
+                            <TextBlock Text="Select exercise"/>
+
+                            <ComboBox x:Name="ExercisePicker"
+                                      HorizontalAlignment="Stretch"/>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto,Auto">
+
+                                <StackPanel Spacing="4" Margin="4">
+                                    <TextBlock Text="Day"/>
+                                    <TextBox x:Name="DayInput" Text="1"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1"
+                                            Spacing="4" Margin="4">
+                                    <TextBlock Text="Order"/>
+                                    <TextBox x:Name="OrderInput" Text="1"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1"
+                                            Spacing="4" Margin="4">
+                                    <TextBlock Text="Sets"/>
+                                    <TextBox x:Name="SetsInput" Text="3"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1"
+                                            Grid.Column="1"
+                                            Spacing="4" Margin="4">
+                                    <TextBlock Text="Reps"/>
+                                    <TextBox x:Name="RepsInput" Text="12"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2"
+                                            Spacing="4" Margin="4">
+                                    <TextBlock Text="Rest (seconds)"/>
+                                    <TextBox x:Name="RestInput" Text="60"/>
+                                </StackPanel>
+
+                            </Grid>
+
+                            <Button Content="Add exercise to program"
+                                    Background="#29333F"
+                                    Foreground="White"
+                                    Click="AddProgramExercise"/>
+
+                            <Button Content="Remove selected exercise"
+                                    Click="RemoveProgramExercise"/>
+
+                        </StackPanel>
+
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- CLIENT ASSIGNMENTS -->
+
+            <TabItem Header="Assignments">
+                <ScrollViewer>
+                    <Grid ColumnDefinitions="*,*" Margin="8">
+
+                        <StackPanel Spacing="12"
+                                    Margin="0,0,12,0">
+
+                            <TextBlock Text="Client assignments"
+                                       FontSize="20"
+                                       FontWeight="Bold"/>
+
+                            <ListBox x:Name="AssignmentList"
+                                     Height="350"
+                                     SelectionChanged="AssignmentSelected"/>
+
+                            <TextBlock x:Name="AssignmentDetails"
+                                       TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="10"
+                                    Margin="12,0,0,0">
+
+                            <TextBlock Text="Assign a workout program"
+                                       FontSize="20"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Client"/>
+
+                            <ComboBox x:Name="ClientPicker"
+                                      HorizontalAlignment="Stretch"/>
+
+                            <TextBlock Text="Program"/>
+
+                            <ComboBox x:Name="ProgramPicker"
+                                      HorizontalAlignment="Stretch"/>
+
+                            <TextBlock Text="Start date"/>
+
+                            <TextBox x:Name="StartDateInput"
+                                     PlaceholderText="YYYY-MM-DD"/>
+
+                            <TextBlock Text="End date (optional)"/>
+
+                            <TextBox x:Name="EndDateInput"
+                                     PlaceholderText="YYYY-MM-DD"/>
+
+                            <TextBlock Text="Status"/>
+
+                            <ComboBox x:Name="StatusPicker"
+                                      HorizontalAlignment="Stretch"/>
+
+                            <Button Content="Assign program"
+                                    Background="#29333F"
+                                    Foreground="White"
+                                    Click="AssignProgram"/>
+
+                            <Button Content="Update selected status"
+                                    Click="UpdateAssignment"/>
+
+                            <Button Content="Delete selected assignment"
+                                    Click="DeleteAssignment"/>
+
+                        </StackPanel>
+
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+
+        <Border Grid.Row="2"
+                Background="#A4B8B3"
+                Padding="15">
+            <TextBlock x:Name="TrainingStatus"
+                       Text="Ready."
+                       TextWrapping="Wrap"
+                       Foreground="#29333F"/>
+        </Border>
+
+    </Grid>
+</Window>

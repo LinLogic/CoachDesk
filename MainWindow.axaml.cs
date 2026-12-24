@@ -11,6 +11,16 @@ namespace CoachDesk;
 
 public partial class MainWindow : Window
 {
+    private async void OpenTraining(
+    object? sender, RoutedEventArgs e)
+{
+    if (_coachId is not long coachId)
+        return;
+
+    var window = new TrainingWindow(coachId);
+
+    await window.ShowDialog(this);
+}
     private readonly AuthenticationService _auth = new();
 
     private readonly ClientRepository _clients = new();
@@ -23,6 +33,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         ConfigureLogin();
+        
     }
 
     private void ConfigureLogin()

@@ -97,6 +97,12 @@
 
                 <DockPanel>
 
+                    <Button Content="Training management"
+                            Background="#A4B8B3"
+                            Foreground="#29333F"
+                            HorizontalAlignment="Stretch"
+                            Click="OpenTraining"/>
+
                     <Button DockPanel.Dock="Bottom"
                             Content="Sign out"
                             Click="SignOut"
